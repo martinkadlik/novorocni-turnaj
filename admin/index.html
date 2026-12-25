@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zadávání skóre, Novoroční turnaj 2027</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="admin.js"></script>
+</head>
+<body class="admin">
+<header><div class="title"><h1>Zadávání skóre</h1><p><a href="./">Zobrazit stránku turnaje</a></p><button class="theme" type="button" title="Přepnout světlý a tmavý vzhled"></button></div></header>
+<main>
+  <form id="login" hidden>
+    <input name="username" value="poradatel" autocomplete="username" hidden>
+    <label>Heslo<input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Přihlásit se</button><output class="bad"></output>
+  </form>
+  <div id="editor" hidden>
+    <p class="note">Vyplňte góly obou týmů a uložte. Skóre smažete vymazáním obou čísel a uložením.</p>
+    <p id="status" role="status"></p>
+    <nav aria-label="Den"></nav>
+    <div id="matches"></div>
+    <button id="logout" type="button">Odhlásit se</button>
+  </div>
+</main>
+</body>
+</html>

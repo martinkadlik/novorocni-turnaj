@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novoroční turnaj 2027, HC Frýdek-Místek</title>
+<meta name="description" content="Program, výsledky a tabulka hokejového turnaje ročníku 2014 ve Frýdku-Místku, 2.-3. ledna 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="logos"><img src="img/klub.png" alt="HC Frýdek-Místek" width="316" height="316">
+    <div class="langs" role="group" aria-label="Jazyk / Language / Język"><button lang="cs" aria-label="Čeština">CS</button><button lang="en" aria-label="English">EN</button><button lang="pl" aria-label="Polski">PL</button></div>
+    <img src="img/50-let.png" alt="50 let klubu, 1976-2026" width="230" height="270"></div>
+  <div class="title"><button class="theme" type="button" data-title="theme" title="Přepnout světlý a tmavý vzhled"></button><h1 data-t="title">Novoroční turnaj</h1>
+  <p><span data-t="born">Ročník 2014 a mladší</span><br><span data-t="date">2.-3. ledna 2027</span>, <a href="https://www.google.com/maps/search/?api=1&amp;query=Hala+Pol%C3%A1rka+Na+P%C5%99%C3%ADkop%C4%9B+3726+Fr%C3%BDdek-M%C3%ADstek">Hala Polárka</a></p></div>
+</header>
+<nav aria-label="Části stránky">
+  <button data-show="sobota" data-t="sobota">Sobota 2. 1.</button><button data-show="nedele" data-t="nedele">Neděle 3. 1.</button><button data-show="tabulka" data-t="tabulka">Tabulka</button>
+</nav>
+<p id="status" role="status"></p>
+<main>
+  <section id="sobota"></section>
+  <section id="nedele" hidden></section>
+  <section id="tabulka" hidden>
+    <h2 class="sr" data-t="tabulka">Tabulka</h2>
+    <table><thead><tr><th scope="col"><span class="sr" data-t="place">Pořadí</span></th><th scope="col" data-t="team">Tým</th><th scope="col"><abbr title="Zápasy" data-t="gp" data-title="gpFull">Z</abbr></th><th scope="col"><abbr title="Výhry" data-t="w" data-title="wFull">V</abbr></th><th scope="col"><abbr title="Remízy" data-t="d" data-title="dFull">R</abbr></th><th scope="col"><abbr title="Prohry" data-t="l" data-title="lFull">P</abbr></th><th scope="col" data-t="goals">Skóre</th><th scope="col" data-t="pts">Body</th></tr></thead><tbody id="table-body"></tbody></table>
+    <p class="note" data-t="rules"></p>
+  </section>
+</main>
+<noscript>Pro zobrazení programu zapněte JavaScript.</noscript>
+</body>
+</html>
