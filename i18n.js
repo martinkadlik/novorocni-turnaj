@@ -9,6 +9,7 @@ export const STRINGS = {
     now: 'Právě se hraje', next: 'Následuje',
     loading: 'Načítám výsledky…', offline: 'Bez připojení. Výsledky jsou z', failed: 'Výsledky se nepodařilo načíst. Zkoušíme to znovu.',
     theme: 'Přepnout světlý a tmavý vzhled',
+    qr: 'Pošlete stránku dál', share: 'Sdílet QR kód',
   },
   en: {
     title: 'New Year Tournament', born: 'Players born in 2014 or later', date: '2-3 January 2027',
@@ -20,6 +21,7 @@ export const STRINGS = {
     now: 'Playing now', next: 'Up next',
     loading: 'Loading results…', offline: 'You are offline. Results are from', failed: 'Results could not be loaded. Trying again.',
     theme: 'Switch between light and dark',
+    qr: 'Pass this page on', share: 'Share QR code',
   },
   pl: {
     title: 'Turniej Noworoczny', born: 'Rocznik 2014 i młodsi', date: '2-3 stycznia 2027',
@@ -31,5 +33,6 @@ export const STRINGS = {
     now: 'Teraz grają', next: 'Następny mecz',
     loading: 'Wczytuję wyniki…', offline: 'Brak połączenia. Wyniki z', failed: 'Nie udało się wczytać wyników. Próbujemy ponownie.',
     theme: 'Przełącz jasny i ciemny wygląd',
+    qr: 'Przekaż stronę dalej', share: 'Udostępnij kod QR',
   },
 };

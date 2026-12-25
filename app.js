@@ -81,6 +81,18 @@ document.querySelector('.langs').addEventListener('click', (e) => {
 });
 setLang(lang);
 
+// Kde prohlížeč neumí sdílet obrázek, odkaz ho stáhne.
+$('share').addEventListener('click', async (e) => {
+  if (!navigator.canShare?.({ files: [new File([], 'qr.png', { type: 'image/png' })] })) return;
+  e.preventDefault();
+  try {
+    const image = await (await fetch('img/qr.png')).blob();
+    await navigator.share({ files: [new File([image], 'novorocni-turnaj-qr.png', { type: 'image/png' })] });
+  } catch (err) {
+    if (err.name !== 'AbortError') location.href = 'img/qr.png'; // zavření nabídky není chyba
+  }
+});
+
 async function refresh() {
   if (document.hidden) return;
   try {

@@ -2,7 +2,7 @@
 const CACHE = 'turnaj-v1';
 const FILES = ['./', 'style.css', 'app.js', 'theme.js', 'api.js', 'config.js', 'data.js', 'i18n.js', 'standings.js', 'manifest.webmanifest',
   'fonts/anton-latin.woff2', 'fonts/anton-latin-ext.woff2',
-  ...['klub', '50-let', 'icon-192', 'frydek-mistek', 'opava', 'koprivnice', 'vrchlabi', 'warriors', 'poznan'].map((n) => `img/${n}.png`)];
+  ...['klub', '50-let', 'qr', 'icon-192', 'frydek-mistek', 'opava', 'koprivnice', 'vrchlabi', 'warriors', 'poznan'].map((n) => `img/${n}.png`)];
 
 let slowAt = 0;
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

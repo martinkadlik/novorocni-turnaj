@@ -66,6 +66,11 @@ tbody img { width: 32px; height: 32px; object-fit: contain; flex: none; }
 abbr { text-decoration: none; }
 .note { color: var(--grey); font-size: .9rem; }
 
+footer { padding: 32px 16px 56px; border-top: 1px solid var(--line); text-align: center; }
+footer h2 { margin: 0 0 16px; font-size: 1.4rem; }
+footer img { display: block; width: 240px; height: auto; margin: 0 auto 16px; }
+#share { display: inline-block; padding: 12px 20px; background: var(--red); color: #fff; font-weight: 700; text-decoration: none; }
+
 @media (max-width: 420px) { th, td { padding-inline: 2px; font-size: .88rem; } tbody img { width: 26px; height: 26px; } }
 @media (max-width: 360px) { .logos img { height: 74px; } }
 @media (min-width: 640px) {
