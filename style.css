@@ -14,6 +14,7 @@ button { touch-action: manipulation; } /* iPhone by rychlé ťuknutí vzal jako 
 
 .logos { background: #fff; display: flex; justify-content: space-between; align-items: center; padding: 14px max(20px, calc(50% - 340px)); }
 .logos img { height: 88px; width: auto; }
+.logos a { display: flex; }
 .title { position: relative; background: var(--red); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 0 100%); padding: 20px 16px 44px; text-align: center; }
 h1 { margin: 0; font-size: clamp(2.2rem, 10.5vw, 5rem); line-height: 1.12; transform: skewX(-9deg); }
 /* Delší nadpisy by na mobilu narazily do přepínače vzhledu. */
