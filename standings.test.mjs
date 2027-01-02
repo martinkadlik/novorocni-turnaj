@@ -7,8 +7,8 @@ import { DAYS, MATCHES, TEAMS, currentMatch } from './data.js';
 const m = (id, home, away) => ({ id, home, away });
 const order = (rows) => rows.map((r) => `${r.place}${r.team}`).join(' ');
 
-// Rozpis: 15 zápasů, každý s každým právě jednou, časy na sebe nenarážejí.
-assert.deepEqual(MATCHES.map((x) => x.id), Array.from({ length: 15 }, (_, i) => i + 1));
+// Rozpis: 15 dvojic po dvou zápasech, každý s každým, časy na sebe nenarážejí.
+assert.deepEqual(MATCHES.map((x) => x.id).sort((a, b) => a - b), Array.from({ length: 30 }, (_, i) => i + 1));
 assert.equal(new Set(MATCHES.map((x) => [x.home, x.away].sort().join())).size, 15);
 const min = (t) => t.split(':').reduce((h, x) => h * 60 + +x, 0);
 for (const d of DAYS) d.program.forEach((r, i, all) => i && assert.ok(min(r[0]) >= min(all[i - 1][1]), `${d.id} ${r[0]}`));
@@ -29,6 +29,9 @@ assert.equal(cur('03T15:15'), undefined);
 
 // Bez výsledků jsou všichni první.
 assert.ok(standings(Object.keys(TEAMS), MATCHES, {}).every((r) => r.place === 1 && r.played === 0));
+
+// Druhá třetina se počítá jako další zápas téže dvojice.
+assert.deepEqual(standings(Object.keys(TEAMS), MATCHES, { 1: [2, 1], 16: [0, 0] })[0], { team: 'fm', played: 2, wins: 1, draws: 1, losses: 0, gf: 2, ga: 1, points: 3, place: 1 });
 
 // Výhra 2 body, remíza 1, 0:0 je odehraný zápas.
 const [a, b] = standings(['a', 'b'], [m(1, 'a', 'b'), m(2, 'b', 'a')], { 1: [0, 0], 2: [1, 3] });

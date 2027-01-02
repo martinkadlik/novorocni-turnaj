@@ -2,12 +2,12 @@
 -- PŘED SPUŠTĚNÍM nahraďte E-MAIL-POŘADATELE e-mailem účtu, který jste založili v Authentication → Users.
 
 create table public.scores (
-  id smallint primary key check (id between 1 and 15),
+  id smallint primary key check (id between 1 and 30),
   home smallint check (home between 0 and 99),
   away smallint check (away between 0 and 99),
   check ((home is null) = (away is null))
 );
-insert into public.scores (id) select generate_series(1, 15);
+insert into public.scores (id) select generate_series(1, 30);
 
 alter table public.scores enable row level security;
 

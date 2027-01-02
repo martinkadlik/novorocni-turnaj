@@ -8,9 +8,9 @@ const input = (name, team) => `<label><span>${TEAMS[team].name}</span><input nam
 const DRAFTS = 'turnaj-drafts';
 const nav = document.querySelector('nav');
 nav.innerHTML = DAYS.map((d) => `<button type="button" data-show="${d.id}">${STRINGS.cs[d.id]}</button>`).join('');
-$('matches').innerHTML = DAYS.map((d) => `<section id="${d.id}"><h2 class="sr">${STRINGS.cs[d.id]}</h2>${d.program.filter(isMatch).map(([from, , id, home, away]) => `
-  <form class="entry" data-id="${id}"><time>${from}</time>${input('home', home)}<i>:</i>${input('away', away)}
-  <button>Uložit</button><output></output></form>`).join('')}</section>`).join('');
+$('matches').innerHTML = DAYS.map((d) => `<section id="${d.id}"><h2 class="sr">${STRINGS.cs[d.id]}</h2>${d.program.filter(isMatch).flatMap(([from, , id, home, away]) => [id, id + 15].map((scoreId, i) => `
+  <form class="entry" data-id="${scoreId}"><time datetime="${from}">${from}, ${i + 1}. zápas</time>${input('home', home)}<i>:</i>${input('away', away)}
+  <button>Uložit</button><output></output></form>`)).join('')}</section>`).join('');
 
 const forms = [...document.querySelectorAll('.entry')];
 const values = (f) => [f.home.value, f.away.value];

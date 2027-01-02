@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
-const rows = Array.from({ length: 15 }, (_, i) => ({ id: i + 1, home: null, away: null }));
+const rows = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, home: null, away: null }));
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 
 createServer(async (req, res) => {

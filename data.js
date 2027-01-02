@@ -7,7 +7,8 @@ export const TEAMS = {
   po: { name: 'PTH Koziołki Poznań', logo: 'poznan' },
 };
 
-// Zápas: [začátek, konec, id v databázi, domácí, hosté]. Ostatní: [začátek, konec, klíč textu v i18n.js].
+// Zápas: [začátek, konec, id v databázi, domácí, hosté]. Hraje se na dvě třetiny a každá se počítá jako zápas,
+// druhá má v databázi id + 15 (totéž v app.js a admin.js). Ostatní: [začátek, konec, klíč textu v i18n.js].
 export const DAYS = [
   {
     id: 'sobota', date: '2027-01-02',
@@ -55,7 +56,7 @@ export const DAYS = [
 
 export const isMatch = (row) => typeof row[2] === 'number';
 export const MATCHES = DAYS.flatMap((d) => d.program.filter(isMatch))
-  .map(([, , id, home, away]) => ({ id, home, away }));
+  .flatMap(([, , id, home, away]) => [{ id, home, away }, { id: id + 15, home, away }]);
 
 // Zápas, který se podle rozpisu právě hraje, jinak nejbližší další. Po turnaji undefined.
 export function currentMatch(now) {

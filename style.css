@@ -36,8 +36,8 @@ nav button[aria-pressed=true] { color: var(--fg); border-color: var(--red); }
 main { max-width: 720px; margin: 0 auto; padding: 8px 12px 48px; }
 
 .program { list-style: none; max-width: 560px; margin: 0 auto; padding: 0; }
-.match { display: grid; grid-template-columns: 1fr 104px 1fr; align-items: center; padding: 14px 0; }
-.when { grid-column: 1 / -1; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; margin-bottom: 8px; }
+.match { display: grid; grid-template-columns: 1fr 104px 1fr; row-gap: 20px; align-items: center; padding: 14px 0; }
+.when { grid-column: 1 / -1; display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; margin-bottom: -12px; }
 .match time { font-weight: 700; }
 .now, .next { padding: 1px 8px; font-size: .875rem; }
 .now { background: var(--red); color: #fff; }

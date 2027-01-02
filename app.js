@@ -15,13 +15,12 @@ const logo = (team) => `<img src="img/${TEAMS[team].logo}.png" alt="" width="56"
 const side = (team) => `<span class="team">${logo(team)}<b>${TEAMS[team].name}</b></span>`;
 
 function matchRow([from, to, id, home, away], scores, current) {
-  const s = scores[id];
   const label = current?.id === id && (current.live ? 'now' : 'next');
   return `<li class="match"${label ? ' id="current"' : ''}>
     <div class="when"><time>${from}<span class="to">-${to}</span></time>${label ? `<b class="${label}">${t(label)}</b>` : ''}</div>
-    ${side(home)}
+    ${[scores[id], scores[id + 15]].map((s) => `${side(home)}
     <span class="score${s ? '' : ' empty'}">${s ? `${s[0]}<i>:</i>${s[1]}` : `<span class="sr">${t('noScore')}</span><span aria-hidden="true">-<i>:</i>-</span>`}</span>
-    ${side(away)}
+    ${side(away)}`).join('')}
   </li>`;
 }
 
